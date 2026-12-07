@@ -1,6 +1,14 @@
 import { NavLink } from 'react-router-dom';
 
 function NavBar() {
+    const isLoggedIn = !!localStorage.getItem('accessToken')
+
+    function handleLogout() {
+        localStorage.removeItem('accessToken')
+        navigate('/login')
+    }
+
+
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
             <div className="container-fluid">
@@ -30,6 +38,13 @@ function NavBar() {
                                 About
                             </NavLink>
                         </li>
+
+                        {isLoggedIn
+                            ? <Nav.Link onClick={handleLogout}>Logout</Nav.Link>
+                            : <Nav.Link as={Link} to="/login">Login</Nav.Link>
+                        }
+                        <Nav.Link as={Link} to="/register">Register</Nav.Link>
+
                     </ul>
                 </div>
             </div>
