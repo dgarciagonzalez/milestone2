@@ -8,6 +8,9 @@ import ProgressSummary from "./components/ProgressSummary.jsx";
 import CourseCard from "./components/CourseCard.jsx";
 import CourseList from "./components/CourseList.jsx";
 import useFetch from "./hooks/useFetch";
+import RequireAuth from './components/RequireAuth'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
 
 function App() {
 
@@ -21,13 +24,13 @@ function App() {
     <>
       <NavBar />
         <Routes>
-          <Route path="/" element={
-            <HomePage
-                courses={data}
-                isPending={isPending}
-                error={error}
-            />}
-          />
+            <Route path="/" element={
+                <RequireAuth>
+                    <HomePage />
+                </RequireAuth>
+            } />
+            <Route path="/login"    element={<LoginPage    />} />
+            <Route path="/register" element={<RegisterPage />} />
           <Route
               path="/about"
               element={<AboutPage/>}
