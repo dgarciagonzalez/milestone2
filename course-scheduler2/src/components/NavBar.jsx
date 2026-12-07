@@ -1,7 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate, Link } from 'react-router-dom';
 
 function NavBar() {
     const isLoggedIn = !!localStorage.getItem('accessToken')
+    const navigate = useNavigate()
 
     function handleLogout() {
         localStorage.removeItem('accessToken')
@@ -40,10 +41,10 @@ function NavBar() {
                         </li>
 
                         {isLoggedIn
-                            ? <Nav.Link onClick={handleLogout}>Logout</Nav.Link>
-                            : <Nav.Link as={Link} to="/login">Login</Nav.Link>
+                            ? <NavLink onClick={handleLogout}>Logout</NavLink>
+                            : <NavLink as={Link} to="/login">Login</NavLink>
                         }
-                        <Nav.Link as={Link} to="/register">Register</Nav.Link>
+                        <NavLink as={Link} to="/register">Register</NavLink>
 
                     </ul>
                 </div>
