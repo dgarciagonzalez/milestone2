@@ -2,8 +2,9 @@ const express = require('express')
 const router = express.Router()
 const pool = require('../util/database')
 const {getCoursesWithPrereqs, replaceCompletions} = require("../util/courseData");
+const authenticateToken = require('../util/authenticateToken');
 
-const USER_ID = 1 //M3: replaced by the logged-in user's id
+// const USER_ID = req.user.id;
 
 const isValidCompletionSet = (courses, completed) =>{
     return completed.every(id => {
@@ -12,11 +13,12 @@ const isValidCompletionSet = (courses, completed) =>{
     })
 }
 
-router.get('/completions', async (req, res) => {
+router.get('/completions', authenticateToken, async (req, res) => {
+    const userId = req.user.id
     try{
         const [rows] = await pool.query(
             'SELECT course_id FROM completions WHERE user_id = ? ORDER BY course_id',
-            [USER_ID]
+            [userId]
         )
         res.json(rows.map(r => r.course_id))
     } catch (err){
@@ -24,7 +26,9 @@ router.get('/completions', async (req, res) => {
     }
 })
 
-router.put('/completions', async (req, res) => {
+router.put('/completions', authenticateToken, async (req, res) => {
+    const userId    = req.user.id
+    const courseIds = req.body
     const body = req.body
     if(!Array.isArray(body) || !body.every(Number.isInteger)){
         return res.status(400).json({error: 'Body must be an array of course IDs'})
@@ -40,7 +44,7 @@ router.put('/completions', async (req, res) => {
             })
         }
 
-        await replaceCompletions(pool, USER_ID, completed)
+        await replaceCompletions(pool, userId, completed)
         res.json(completed)
     }catch(err){
         res.status(500).json({error: err.message})
