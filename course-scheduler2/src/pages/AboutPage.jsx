@@ -17,7 +17,7 @@ function AboutPage() {
                     <span>Denisse Garcia & Alondra Mendoza</span>
 
                     <strong>Date </strong>
-                    <span>Monday, December 7, 2026</span>
+                    <span>Monday, December 07, 2026</span>
 
                     <strong>Version </strong>
                     <span>3.0.0 </span>
