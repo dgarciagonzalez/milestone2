@@ -19,11 +19,6 @@ function App() {
   const [count, setCount] = useState(0)
   const { data, isPending, error } = useFetch(`${BASE_URL}/courses`);
   console.log("Courses:", data);
-    function RequireAuth({ children }) {
-        const token = localStorage.getItem('accessToken')
-        if (!token) return <Navigate to="/login" replace />
-        return children
-    }
 
   return (
     <>
