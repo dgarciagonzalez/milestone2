@@ -1,6 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { Nav } from 'react-bootstrap'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
 
 function NavBar() {
+    const navigate = useNavigate()
     const isLoggedIn = !!localStorage.getItem('accessToken')
 
     function handleLogout() {
