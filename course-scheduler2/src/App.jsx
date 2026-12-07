@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './App.css'
-import {Routes, Route} from "react-router-dom";
+import {Routes, Route, Navigate} from "react-router-dom";
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import NavBar from "./components/NavBar.jsx";
@@ -19,6 +19,11 @@ function App() {
   const [count, setCount] = useState(0)
   const { data, isPending, error } = useFetch(`${BASE_URL}/courses`);
   console.log("Courses:", data);
+    function RequireAuth({ children }) {
+        const token = localStorage.getItem('accessToken')
+        if (!token) return <Navigate to="/login" replace />
+        return children
+    }
 
   return (
     <>
