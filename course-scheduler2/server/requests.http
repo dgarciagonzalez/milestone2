@@ -1,4 +1,5 @@
 @baseUrl = http://localhost:3000/api
+@token =
 
 
 ### GET all courses
@@ -41,3 +42,69 @@ PUT {{baseUrl}}/completions
 Content-Type: application/json
 
 [1, 10]
+
+### Register a new user
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{"userName":"team10","password":"test123"}
+
+### Login and receive a token
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "userName": "team10", "password":"test123"
+}
+
+### Attempt to GET completions without a token -- expect 401
+GET {{baseUrl}}/completions
+
+### GET completions with a valid token -- expect 200
+GET {{baseUrl}}/posts
+Authorization: Bearer {{token}}
+
+### Attempt to PUT completions without a token -- expect 401
+PUT {{baseUrl}}/completions
+Content-Type: application/json
+
+[1, 3, 2]
+
+### PUT completions with a valid token -- expect 200
+PUT {{baseUrl}}/completions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[1, 3, 2]
+
+### Attempt to POST a course without a token -- expect 401
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+  "number": "CSC4600",
+  "title": "Cloud Computing",
+  "description": "Test course",
+  "credits": 3,
+  "prerequisites": [5, 9]
+}
+
+### POST a course with a valid token -- expect 201
+POST {{baseUrl}}/courses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "number": "CSC4600",
+  "title": "Cloud Computing",
+  "description": "Test course",
+  "credits": 3,
+  "prerequisites": [5, 9]
+}
+
+### Attempt to DELETE a course without a token -- expect 401
+DELETE {{baseUrl}}/courses/13
+
+### DELETE a course with a valid token
+DELETE {{baseUrl}}/courses/13
+Authorization: Bearer {{token}}
