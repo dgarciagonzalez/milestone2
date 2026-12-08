@@ -1,28 +1,39 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-function RegisterPage() {
-    const AUTH_URL = import.meta.env.VITE_AUTH_URL
+export default function RegisterPage() {
     const [userName, setUserName] = useState('')
     const [password, setPassword] = useState('')
+    const [confirm,  setConfirm]  = useState('')
     const [error,    setError]    = useState(null)
     const [success,  setSuccess]  = useState(null)
     const navigate = useNavigate()
 
-
     async function handleSubmit(e) {
         e.preventDefault()
-        const res = await fetch(`${AUTH_URL}/register`, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({userName, password})
-        })
-        const data = await res.json()
-        if (!res.ok) {
-            setError(data.error || 'Registration failed')
-            return
+        setError(null)
+        setSuccess(null)
+
+        if (password !== confirm)
+            return setError('Passwords do not match')
+
+        try {
+            const AUTH_URL = import.meta.env.VITE_AUTH_URL
+            const res = await fetch(`${AUTH_URL}/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userName, password })
+            })
+            const data = await res.json()
+            if (!res.ok)
+                return setError(data.error || 'Registration failed')
+
+            setSuccess('Account created! Redirecting to login...')
+            setTimeout(() => navigate('/login'), 2000)
+
+        } catch (err) {
+            setError('Cannot reach the server: ' + err.message)
         }
-        navigate('/login')
     }
 
     return (
@@ -55,6 +66,4 @@ function RegisterPage() {
             </p>
         </div>
     )
-
 }
-export default RegisterPage;
