@@ -8,7 +8,7 @@ const pool   = require('./database')
 
 async function seed() {
     const hash = async pw => bcrypt.hash(pw, 10)
-    await pool.query("DELETE FROM users")
+    // await pool.query("DELETE FROM users")
     await pool.query(
         "INSERT INTO users (username, password_hash) VALUES ?",
         [[
