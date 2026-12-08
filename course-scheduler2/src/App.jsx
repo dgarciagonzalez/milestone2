@@ -26,7 +26,7 @@ function App() {
         <Routes>
             <Route path="/" element={
                 <RequireAuth>
-                    <HomePage />
+                    <HomePage courses={data} />
                 </RequireAuth>
             } />
             <Route path="/login"    element={<LoginPage    />} />
