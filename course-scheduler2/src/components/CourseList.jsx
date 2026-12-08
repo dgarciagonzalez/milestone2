@@ -30,7 +30,8 @@ function CourseList(props) {
             const response = await fetch(`${BASE_URL}/completions`, {
                 method: "PUT",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${localStorage.getItem("accessToken")}`
                 },
                 body: JSON.stringify( completed)
             });
