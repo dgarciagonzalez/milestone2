@@ -42,7 +42,7 @@ function NavBar() {
 
                         <li className="nav-item">
                         {isLoggedIn
-                            ? <NavLink className="nav-link" to="/" onClick={handleLogout}>Logout</NavLink>
+                            ? <NavLink className="nav-link" to="/login" onClick={handleLogout}>Logout</NavLink>
                             : <NavLink className="nav-link" as={Link} to="/login">Login</NavLink>
                         }
                         </li>
